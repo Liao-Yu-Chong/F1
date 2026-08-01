@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同時間只跑一次部署，但不取消進行中的那次，避免半部署狀態。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Compile SCSS
+        run: npm run css
+
+      # 只打包實際要上線的檔案。SCSS 原始碼、去背母檔、node_modules、scripts
+      # 都不用送到 CDN，留著只會拖慢部署。
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp ./*.html _site/
+          cp -r assets _site/
+          rm -rf _site/assets/scss \
+                 _site/assets/img/drivers/_master \
+                 _site/assets/img/drivers/_source \
+                 _site/assets/img/drivers/README.md
+          touch _site/.nojekyll
+          echo "打包 $(find _site -type f | wc -l) 個檔案，$(du -sh _site | cut -f1)"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

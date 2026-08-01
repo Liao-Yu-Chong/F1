@@ -4,9 +4,8 @@
 # Node
 node_modules/
 
-# SCSS 編譯產物。assets/css/ 不能忽略：GitHub Pages 直接吃靜態檔，
-# 沒有建置步驟，main.css 不進版控線上就是 404、整站沒有樣式。
-# 改完 SCSS 一定要 npm run css 再 commit。
+# SCSS 編譯產物。部署時由 .github/workflows/deploy.yml 重新編譯，不進版控。
+assets/css/
 .sass-cache/
 
 # 維基原圖（17MB，去背前的素材）。npm run photos 可以隨時重抓。
