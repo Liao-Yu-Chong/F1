@@ -1,0 +1,20 @@
+{
+  "name": "f1-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css": "sass assets/scss/main.scss assets/css/main.css --no-source-map --style=expanded",
+    "watch": "sass --watch assets/scss/main.scss:assets/css/main.css --no-source-map",
+    "dev": "npx --yes serve . -l 5173",
+    "photos:check": "node scripts/fetch-driver-photos.mjs",
+    "photos": "node scripts/fetch-driver-photos.mjs --write",
+    "cutout": "python scripts/cutout.py",
+    "webp": "python scripts/to-webp.py",
+    "flags": "node scripts/copy-flags.mjs",
+    "springs": "node scripts/gen-springs.mjs"
+  },
+  "devDependencies": {
+    "flag-icons": "^7.5.0",
+    "sass": "^1.83.0"
+  }
+}

@@ -1,0 +1,52 @@
+@use "sass:map";
+
+// 全站唯一的車隊色來源。JS 不碰 hex，只切 data-team。
+// on = 疊在 primary 上的文字色，照 WCAG 對比挑，不是手感。
+$teams: (
+  red-bull: (primary: #3671c6, accent: #ffcc00, on: #ffffff),
+  ferrari: (primary: #e80020, accent: #fff200, on: #ffffff),
+  mclaren: (primary: #ff8000, accent: #ffffff, on: #000000),
+  mercedes: (primary: #27f4d2, accent: #ffffff, on: #000000),
+  aston-martin: (primary: #00665e, accent: #cedc00, on: #ffffff),
+  alpine: (primary: #0090ff, accent: #ff87bc, on: #ffffff),
+  williams: (primary: #041e42, accent: #64c4ff, on: #ffffff),
+  racing-bulls: (primary: #6692ff, accent: #e6002b, on: #000000),
+  haas: (primary: #e6002b, accent: #ffffff, on: #ffffff),
+  audi: (primary: #c8ced4, accent: #f50537, on: #000000),
+  cadillac: (primary: #ffffff, accent: #b4975a, on: #000000)
+);
+
+$default-team: red-bull;
+
+@mixin team-vars($c) {
+  --team-primary: #{map.get($c, primary)};
+  --team-accent: #{map.get($c, accent)};
+  --team-on: #{map.get($c, on)};
+  --team-tint: #{rgba(map.get($c, primary), 0.14)};
+  --team-veil: #{rgba(map.get($c, primary), 0.32)};
+}
+
+// --site-* 只掛在 <body>，所以卡片自己的 data-team 蓋不掉它。
+// tilt 的高光要用「目前選到的隊」的顏色，不是卡片自己的隊色，靠這組區分。
+@mixin site-vars($c) {
+  --site-primary: #{map.get($c, primary)};
+  --site-accent: #{map.get($c, accent)};
+  --site-glare: #{rgba(map.get($c, primary), 0.28)};
+}
+
+// 預設 = Red Bull，首屏載入就是主場色。
+:root {
+  @include team-vars(map.get($teams, $default-team));
+  @include site-vars(map.get($teams, $default-team));
+}
+
+// 同一條選擇器同時服務 <body>（整站主題）和 .team-card（卡片自己的隊色）。
+@each $slug, $config in $teams {
+  [data-team="#{$slug}"] {
+    @include team-vars($config);
+  }
+
+  body[data-team="#{$slug}"] {
+    @include site-vars($config);
+  }
+}

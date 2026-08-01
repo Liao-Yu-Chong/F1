@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>F1 Grid ｜ 車隊 · 車手 · 賽道</title>
+    <meta name="description" content="F1 各支車隊、車手與賽道介紹，頁面色調隨車隊切換。" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body data-team="red-bull" data-page="home">
+    <main id="main">
+      <section class="hero" id="hero" aria-label="車隊焦點"></section>
+
+      <section class="section container">
+        <div class="section__head">
+          <h2 class="section__title">從哪裡開始</h2>
+        </div>
+        <div class="grid">
+          <a class="entry-card" data-tilt href="teams.html">
+            <span class="entry-card__title">車隊</span>
+            <span class="entry-card__desc">11 支隊伍的基地、動力單元與冠軍紀錄</span>
+          </a>
+          <a class="entry-card" data-tilt href="drivers.html">
+            <span class="entry-card__title">車手</span>
+            <span class="entry-card__desc">22 位車手，同隊兩人左右對照</span>
+          </a>
+          <a class="entry-card" data-tilt href="circuits.html">
+            <span class="entry-card__title">賽道</span>
+            <span class="entry-card__desc">賽道長度、圈數與彎道特性</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="assets/js/pages/home.js"></script>
+  </body>
+</html>

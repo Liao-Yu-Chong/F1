@@ -1,0 +1,108 @@
+// 彈簧曲線，取代固定 easing。做法參考 kinetics.colorion.co：
+// 動作要有「重量」，靠的是阻尼諧振子而不是 cubic-bezier。
+//
+// 曲線是 scripts/gen-springs.mjs 取樣阻尼諧振子產生的，要換參數就重跑那支。
+// bounce 會明顯過衝、snap 微幅過衝、settle 完全不過衝。
+:root {
+  --spring-bounce: linear(
+    0, 0.0748, 0.2506, 0.4655, 0.6752, 0.8526, 0.9848, 1.0703, 1.1144, 1.1263,
+    1.1163, 1.0938, 1.0666, 1.0402, 1.0179, 1.0014, 0.9908, 0.9854, 0.984,
+    0.9854, 0.9883, 0.9917, 0.995, 0.9978, 0.9999, 1.0012, 1
+  );
+  --spring-bounce-ms: 780ms;
+
+  --spring-snap: linear(
+    0, 0.0405, 0.1382, 0.2647, 0.3997, 0.53, 0.6474, 0.748, 0.8304, 0.895,
+    0.9437, 0.9786, 1.0022, 1.0169, 1.0249, 1.0281, 1.028, 1.0258, 1.0225,
+    1.0187, 1.0149, 1.0114, 1.0083, 1.0058, 1.0037, 1.0021, 1
+  );
+  --spring-snap-ms: 440ms;
+
+  --spring-settle: linear(
+    0, 0.0163, 0.0575, 0.1144, 0.1802, 0.2501, 0.3206, 0.3894, 0.455, 0.5162,
+    0.5728, 0.6243, 0.6709, 0.7127, 0.7499, 0.7829, 0.8121, 0.8376, 0.86,
+    0.8795, 0.8965, 0.9112, 0.9239, 0.9349, 0.9444, 0.9526, 1
+  );
+  --spring-settle-ms: 310ms;
+
+  // 傾斜跟隨指標的延遲。太短會抖，太長會脫節。
+  --tilt-follow: 140ms;
+}
+
+// 進場：往上帶一點位移 + 淡入。stagger 靠 --i 這個 index 變數延遲。
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes slide-in-start {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+@keyframes slide-in-end {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+// 用 mixin 而不是 placeholder：@extend 不跨 @use 的模組邊界。
+// --i 由 render.js 寫在 style 屬性上，同一批元素就會依序進場。
+@mixin rises($step: 35ms) {
+  animation: rise-in var(--spring-settle-ms) var(--spring-settle) backwards;
+  animation-delay: calc(var(--i, 0) * #{$step});
+}
+
+@mixin slides($from, $delay: 0ms) {
+  animation: slide-in-#{$from} var(--spring-snap-ms) var(--spring-snap) $delay backwards;
+}
+
+// Parallax tilt：--px/--py 由 assets/js/tilt.js 寫入（-1 ~ 1），旋轉幅度在這裡決定。
+// $tilt 是最大傾角，$lift 是懸停時往上浮起的距離。
+@mixin tiltable($tilt: 6deg, $lift: -4px) {
+  --lift: 0px;
+  --press: 1;
+
+  transform: perspective(900px) rotateX(calc(var(--py, 0) * #{-$tilt}))
+    rotateY(calc(var(--px, 0) * #{$tilt})) translate3d(0, var(--lift), 0) scale(var(--press));
+
+  // transform 的 transition 由使用端宣告（它們通常還要轉別的屬性，簡寫只能有一份）。
+  // 跟隨要即時，用 --tilt-follow 的 140ms，不要用彈簧的長時距。
+  &:hover {
+    --lift: #{$lift};
+  }
+
+  &:active {
+    --lift: #{$lift * 0.25};
+    --press: 0.985;
+
+    transition-duration: 90ms;
+  }
+}
+
+// 跟著指標跑的高光。用 background-image 疊在 background-color 上，
+// 不佔用 ::before / ::after，避免和既有的裝飾元素打架。
+@mixin glare {
+  background-image: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    var(--site-glare),
+    transparent 55%
+  );
+}
+
+// 元素本身的 background 被負 z-index 的子元素蓋住時（例如車手對照區的照片和濛層），
+// 高光要改成獨立的一層疊在上面。
+@mixin glare-layer {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  @include glare;
+}

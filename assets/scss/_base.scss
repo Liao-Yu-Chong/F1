@@ -1,0 +1,128 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--shell-bg);
+  color: var(--text);
+  font: 400 1rem/1.65 "Segoe UI", "Noto Sans TC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--team-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--team-accent);
+  outline-offset: 3px;
+}
+
+.container {
+  inline-size: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(3rem, 8vw, 5.5rem);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin-block-end: 2rem;
+  border-block-end: 1px solid var(--shell-border);
+  padding-block-end: 0.9rem;
+}
+
+.section__title {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+}
+
+.section__note {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.section__lede {
+  max-inline-size: 62ch;
+  margin-block-end: 1.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--team-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--team-primary);
+  color: var(--team-on);
+
+  &:focus {
+    inset-block-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-swap: 0s;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
