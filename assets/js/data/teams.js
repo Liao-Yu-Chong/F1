@@ -80,8 +80,11 @@ export const teams = [
     base: "Enstone, 英國",
     powerUnit: "Mercedes",
     firstEntry: 1986,
-    titles: 2,
-    blurb: "Benetton–Renault 血脈的延續，2026 起結束自製引擎、改為 Mercedes 客戶隊。",
+    titles: 0,
+    // 冠軍數算「Alpine」這個車隊名下的，是 0。Enstone 這批人以 Benetton 名義拿過
+    // 1995、以 Renault 名義拿過 2005–2006，維基的車隊冠軍表三個名字分開計算。
+    blurb:
+      "Enstone 廠區的延續：Benetton 在 1995 年、Renault 在 2005–2006 年拿過車隊冠軍，但都不掛在 Alpine 名下。2026 起結束自製引擎、改為 Mercedes 客戶隊。",
     drivers: [
       { name: "Pierre Gasly", number: 10, country: "法國", titles: 0 },
       { name: "Franco Colapinto", number: 43, country: "阿根廷", titles: 0 }
