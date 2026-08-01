@@ -11,7 +11,10 @@
     "cutout": "python scripts/cutout.py",
     "webp": "python scripts/to-webp.py",
     "flags": "node scripts/copy-flags.mjs",
-    "springs": "node scripts/gen-springs.mjs"
+    "springs": "node scripts/gen-springs.mjs",
+    "maps:check": "node scripts/fetch-circuit-maps.mjs",
+    "maps": "node scripts/fetch-circuit-maps.mjs --write",
+    "maps:shrink": "python scripts/shrink-maps.py"
   },
   "devDependencies": {
     "flag-icons": "^7.5.0",

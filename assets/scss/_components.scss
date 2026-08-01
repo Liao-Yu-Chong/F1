@@ -188,6 +188,11 @@
   --card-min: 205px;
 }
 
+// 賽道卡多了一張圖，窄一點會把賽道壓扁。
+.grid--circuits {
+  --card-min: 305px;
+}
+
 // 卡片自己帶 data-team，_teams.scss 的選擇器會就地覆寫變數，
 // 所以每張卡永遠顯示自己的隊色，不受 <body> 當前主題影響。
 %card {
@@ -644,6 +649,32 @@
   &[data-status="next"] {
     border-color: var(--team-primary);
     background-color: var(--team-tint);
+  }
+}
+
+// 賽道圖是原始配色（深線淺底），深色外殼上直接放會看不清楚，襯一塊淺色底板。
+.circuit-card__map {
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.55rem 0.35rem;
+  border-radius: var(--radius-sm);
+  background: #eef0f4;
+
+  img {
+    inline-size: 100%;
+    block-size: 132px;
+    object-fit: contain;
+  }
+
+  figcaption {
+    margin-block-start: 0.3rem;
+    color: #5b6070;
+    font-size: 0.62rem;
+    line-height: 1.35;
+    text-align: end;
+
+    a {
+      color: inherit;
+    }
   }
 }
 

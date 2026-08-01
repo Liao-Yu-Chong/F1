@@ -1,3 +1,4 @@
+import { circuitMapCredits } from "./data/circuit-map-credits.js";
 import { countryCodes, nationalityCodes } from "./data/countries.js";
 import { photoCredits } from "./data/photo-credits.js";
 
@@ -132,6 +133,27 @@ export const renderDuel = (team) => `
 
 const MONTH_DAY = new Intl.DateTimeFormat("zh-TW", { month: "numeric", day: "numeric" });
 
+// 賽道圖維持原始配色（維基的圖多半是深線淺底），所以襯一塊淺色底板，
+// 而不是硬套車隊色 —— 那些圖帶彎道編號和區段標註，改色會糊成一團。
+const circuitMap = (circuit) => {
+  const credit = circuitMapCredits[circuit.slug];
+  if (!credit) return "";
+
+  return `
+    <figure class="circuit-card__map">
+      <img
+        src="assets/img/circuits/${circuit.slug}.${credit.format}"
+        alt="${escapeHtml(circuit.name)} 賽道圖"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        圖 © <a href="${escapeHtml(credit.url)}" rel="noopener">${escapeHtml(credit.by)}</a> ・ ${escapeHtml(credit.license)}
+      </figcaption>
+    </figure>
+  `;
+};
+
 // status 由 circuits.js 的 date 算出來，不另外存欄位。
 // 車手榜和車隊榜共用同一個列元件，差別只在有沒有國旗。
 export const renderStanding = (row, index = 0) => `
@@ -161,6 +183,7 @@ export const renderCircuitCard = (circuit, status, index = 0) => `
       ${status === "next" ? '<span class="circuit-card__tag">下一站</span>' : ""}
       ${circuit.sprint ? '<span class="circuit-card__tag circuit-card__tag--sprint">衝刺賽</span>' : ""}
     </div>
+    ${circuitMap(circuit)}
     <h3 class="circuit-card__name">${escapeHtml(circuit.gp)}</h3>
     <p class="circuit-card__meta">${withFlag(circuit.country)} ・ ${escapeHtml(circuit.name)}</p>
     <p class="circuit-card__blurb">${escapeHtml(circuit.blurb)}</p>

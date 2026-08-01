@@ -10,3 +10,4 @@ assets/css/
 
 # 維基原圖（17MB，去背前的素材）。npm run photos 可以隨時重抓。
 assets/img/drivers/_source/
+assets/img/circuits/_master/
