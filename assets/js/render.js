@@ -1,4 +1,4 @@
-import { countryCodes } from "./data/countries.js";
+import { countryCodes, nationalityCodes } from "./data/countries.js";
 import { photoCredits } from "./data/photo-credits.js";
 
 const escapeHtml = (value) =>
@@ -20,6 +20,14 @@ const flag = (country) => {
 };
 
 const withFlag = (country) => `${flag(country)}${escapeHtml(country)}`;
+
+// 積分榜的國旗走英文國籍那張表，其餘和 flag() 行為一致。
+const nationFlag = (nationality) => {
+  const code = nationalityCodes[nationality];
+  return code
+    ? `<img class="flag" src="assets/img/flags/${code}.svg" alt="" width="20" height="15" />`
+    : "";
+};
 
 // 照片檔名與授權 key 都由姓名推導，不用在 teams.js 手寫 22 條。
 // Max Verstappen → max-verstappen（→ assets/img/drivers/max-verstappen.png）
@@ -125,6 +133,26 @@ export const renderDuel = (team) => `
 const MONTH_DAY = new Intl.DateTimeFormat("zh-TW", { month: "numeric", day: "numeric" });
 
 // status 由 circuits.js 的 date 算出來，不另外存欄位。
+// 車手榜和車隊榜共用同一個列元件，差別只在有沒有國旗。
+export const renderStanding = (row, index = 0) => `
+  <li
+    class="standing"
+    data-tilt
+    style="--i: ${index}; --fill: ${row.fill.toFixed(1)}%"
+    ${row.slug ? `data-team="${row.slug}"` : ""}
+  >
+    <span class="standing__pos">${row.position}</span>
+    <span class="standing__body">
+      <span class="standing__title">${row.nationality ? nationFlag(row.nationality) : ""}${escapeHtml(row.title)}</span>
+      <span class="standing__meta">${escapeHtml(row.meta)}</span>
+    </span>
+    <span class="standing__score">
+      <span class="standing__points">${row.points}</span>
+      <span class="standing__wins">${row.wins} 勝</span>
+    </span>
+  </li>
+`;
+
 export const renderCircuitCard = (circuit, status, index = 0) => `
   <article class="circuit-card" data-tilt style="--i: ${index}" data-status="${status}">
     <div class="circuit-card__head">

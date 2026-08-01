@@ -5,7 +5,8 @@ import { initTilt } from "./tilt.js";
 const PAGES = [
   { id: "teams", href: "teams.html", label: "車隊" },
   { id: "drivers", href: "drivers.html", label: "車手" },
-  { id: "circuits", href: "circuits.html", label: "賽道" }
+  { id: "circuits", href: "circuits.html", label: "賽道" },
+  { id: "standings", href: "standings.html", label: "積分榜" }
 ];
 
 const header = (current) => `

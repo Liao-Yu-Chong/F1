@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>積分榜 ｜ F1 Grid</title>
+    <meta name="description" content="2026 賽季 F1 車手與車隊即時積分榜。" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body data-team="red-bull" data-page="standings">
+    <main id="main">
+      <section class="section container">
+        <div class="section__head">
+          <h2 class="section__title">積分榜</h2>
+          <p class="section__note" id="standings-status" data-state="loading">載入中…</p>
+        </div>
+
+        <div id="standings-body" class="standings">
+          <section aria-labelledby="driver-standings-title">
+            <h3 class="standings__title" id="driver-standings-title">車手</h3>
+            <ol class="standings__list" id="driver-standings"></ol>
+          </section>
+
+          <section aria-labelledby="team-standings-title">
+            <h3 class="standings__title" id="team-standings-title">車隊</h3>
+            <ol class="standings__list" id="team-standings"></ol>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="assets/js/pages/standings.js"></script>
+  </body>
+</html>

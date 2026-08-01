@@ -29,3 +29,23 @@ export const countryCodes = {
   卡達: "qa",
   阿聯: "ae"
 };
+
+// 積分榜的車手國籍是 API 給的英文形容詞，和上面的中文國名走不同來源，
+// 所以另外對一張表。對不到就不顯示國旗，不會壞掉。
+export const nationalityCodes = {
+  Argentine: "ar",
+  Australian: "au",
+  Brazilian: "br",
+  British: "gb",
+  Canadian: "ca",
+  Dutch: "nl",
+  Finnish: "fi",
+  French: "fr",
+  German: "de",
+  Italian: "it",
+  Mexican: "mx",
+  Monegasque: "mc",
+  "New Zealander": "nz",
+  Spanish: "es",
+  Thai: "th"
+};
