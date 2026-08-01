@@ -530,7 +530,7 @@
 
   transition: transform var(--tilt-follow) var(--spring-settle);
 
-  // 積分長條：寬度由 --fill 決定，墊在文字底下。
+  // 積分長條：寬度由 --fill 決定，墊在文字底下，載入時從 0 爬到定位。
   &::before {
     content: "";
     position: absolute;
@@ -540,6 +540,8 @@
     inline-size: var(--fill, 0%);
     background: var(--team-tint);
     border-inline-end: 2px solid var(--team-primary);
+
+    @include motion.grows;
   }
 
   &:hover {

@@ -27,6 +27,9 @@
 
   // 傾斜跟隨指標的延遲。太短會抖，太長會脫節。
   --tilt-follow: 140ms;
+
+  // 積分長條爬升。刻意比其他動畫慢，讓差距看得出來是「長出來」的。
+  --bar-grow-ms: 1000ms;
 }
 
 // 進場：往上帶一點位移 + 淡入。stagger 靠 --i 這個 index 變數延遲。
@@ -49,6 +52,21 @@
     opacity: 0;
     transform: translateX(28px);
   }
+}
+
+// 從 0 長到宣告的寬度。終點寫在規則裡（inline-size: var(--fill)），
+// 這裡只定義起點，所以改 --fill 不用同步改 keyframes。
+@keyframes bar-grow {
+  from {
+    inline-size: 0%;
+  }
+}
+
+// 用 settle（臨界阻尼）不是 snap：長條會過衝就代表一度顯示超過實際分數，
+// 那是在騙人。資料視覺化的動畫不能超過終值。
+@mixin grows($step: 18ms, $offset: 180ms) {
+  animation: bar-grow var(--bar-grow-ms) var(--spring-settle) backwards;
+  animation-delay: calc(#{$offset} + var(--i, 0) * #{$step});
 }
 
 // 用 mixin 而不是 placeholder：@extend 不跨 @use 的模組邊界。
