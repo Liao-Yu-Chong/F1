@@ -6,33 +6,47 @@
     <title>F1 Grid ｜ 車隊 · 車手 · 賽道</title>
     <meta name="description" content="F1 各支車隊、車手與賽道介紹，頁面色調隨車隊切換。" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;900&family=Saira+Condensed:wght@800&display=swap"
+    />
     <link rel="stylesheet" href="assets/css/main.css" />
   </head>
   <body data-team="red-bull" data-page="home">
     <main id="main">
-      <section class="hero" id="hero" aria-label="車隊焦點"></section>
+      <section class="hero band band--ink" id="hero" aria-label="車隊焦點"></section>
 
-      <section class="section container">
-        <div class="section__head">
-          <h2 class="section__title">從哪裡開始</h2>
-        </div>
-        <div class="grid">
-          <a class="entry-card" data-tilt href="teams.html">
-            <span class="entry-card__title">車隊</span>
-            <span class="entry-card__desc">11 支隊伍的基地、動力單元與冠軍紀錄</span>
-          </a>
-          <a class="entry-card" data-tilt href="drivers.html">
-            <span class="entry-card__title">車手</span>
-            <span class="entry-card__desc">22 位車手，同隊兩人左右對照</span>
-          </a>
-          <a class="entry-card" data-tilt href="circuits.html">
-            <span class="entry-card__title">賽道</span>
-            <span class="entry-card__desc">賽道長度、圈數與彎道特性</span>
-          </a>
-          <a class="entry-card" data-tilt href="standings.html">
-            <span class="entry-card__title">積分榜</span>
-            <span class="entry-card__desc">車手與車隊即時排名</span>
-          </a>
+      <section class="section entries" aria-labelledby="entries-title">
+        <div class="container">
+          <h2 class="entries__title" id="entries-title">從哪裡開始</h2>
+          <ul class="entries__list">
+            <li>
+              <a class="entry" data-tilt href="teams.html">
+                <span class="entry__title">車隊</span>
+                <span class="entry__desc">11 支隊伍的基地、動力單元與冠軍紀錄</span>
+              </a>
+            </li>
+            <li>
+              <a class="entry" data-tilt href="drivers.html">
+                <span class="entry__title">車手</span>
+                <span class="entry__desc">22 位車手，同隊兩人左右對照</span>
+              </a>
+            </li>
+            <li>
+              <a class="entry" data-tilt href="circuits.html">
+                <span class="entry__title">賽道</span>
+                <span class="entry__desc">賽道長度、圈數與彎道特性</span>
+              </a>
+            </li>
+            <li>
+              <a class="entry" data-tilt href="standings.html">
+                <span class="entry__title">積分榜</span>
+                <span class="entry__desc">車手與車隊即時排名</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
     </main>

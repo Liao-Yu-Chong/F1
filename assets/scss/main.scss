@@ -1,3 +1,11 @@
+/* Hallmark · shape: Index-First, per page (home: hero then rows; teams: hero then index; drivers: duel then starting grid; circuits: next race then calendar; standings: timing towers) · genre: editorial · theme: Sport (deal 1/3, seed fan-guide-teams-drivers-fb33·acea909d·2026-11-16·r0) · redesign: full
+ * hero: Stage (/, /teams), Banner (/circuits, /standings), Settled duel (/drivers) · nav: slab, an ink bar with the wordmark and four links · footer: mast over a chequered finish line · imagery: the user's driver cutouts and circuit maps · signature: five start lights that go out and launch the team stripe
+ * axes: light/display-condensed/chromatic-team · posture: committed (the selected team's colour fills the driver panel) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, the chequered finish line and the start lights are two racing devices; kept both because each marks a real moment (the start of a page, its end) and cut the kerb stripes and the 3D tilt to pay for them */
+/* Hallmark · waive 37 · Saira Condensed, Albert Sans, JetBrains Mono plus Noto Sans TC · the page is in Traditional Chinese and none of the theme faces carry CJK glyphs */
+/* Hallmark · waive 3 · the team colour stripe on each timing row · the stripe is how an F1 timing tower names a team, so it carries data on every row */
+@use "hallmark-tokens";
+@use "hallmark-base";
 @use "tokens";
 @use "teams";
 @use "motion";

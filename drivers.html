@@ -6,18 +6,27 @@
     <title>車手 ｜ F1 Grid</title>
     <meta name="description" content="2026 賽季 F1 車手介紹，同隊兩位車手左右對照。" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;900&family=Saira+Condensed:wght@800&display=swap"
+    />
     <link rel="stylesheet" href="assets/css/main.css" />
   </head>
   <body data-team="red-bull" data-page="drivers">
     <main id="main">
-      <section id="duel-stage" aria-label="同隊車手對照"></section>
+      <h1 class="visually-hidden">2026 F1 車手</h1>
+      <section class="band band--ink duel-stage" id="duel-stage" aria-label="同隊車手對照"></section>
 
-      <section class="section container">
-        <div class="section__head">
-          <h2 class="section__title">2026 車手</h2>
-          <p class="section__note">點任一位，上方換成他那一隊的兩人對照</p>
+      <section class="section" aria-labelledby="drivers-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" id="drivers-title">2026 車手</h2>
+            <p class="section__note">點任一位，上方換成他那一隊的兩人對照</p>
+          </div>
+          <div class="starting-grid" id="driver-grid"></div>
         </div>
-        <div class="grid grid--drivers" id="driver-grid"></div>
       </section>
     </main>
 

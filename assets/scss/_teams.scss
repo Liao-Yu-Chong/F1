@@ -18,35 +18,52 @@ $teams: (
 
 $default-team: red-bull;
 
-@mixin team-vars($c) {
-  --team-primary: #{map.get($c, primary)};
-  --team-accent: #{map.get($c, accent)};
-  --team-on: #{map.get($c, on)};
-  --team-tint: #{rgba(map.get($c, primary), 0.14)};
-  --team-veil: #{rgba(map.get($c, primary), 0.32)};
+// 隊色本身是品牌值，全部宣告在 :root 當 token（--livery-<slug>）；
+// 下面的 [data-team] 只引用 token，不再出現色碼。
+// on 只有兩種：淺字（紙色）或深字（墨色），都走主題 token。
+:root {
+  --color-on-livery-light: oklch(98.5% 0.004 250);
+  --color-on-livery-dark: var(--color-ink);
+
+  @each $slug, $c in $teams {
+    --livery-#{$slug}: #{map.get($c, primary)};
+  }
+}
+
+@function on-token($c) {
+  @if map.get($c, on) == #ffffff {
+    @return var(--color-on-livery-light);
+  }
+  @return var(--color-on-livery-dark);
+}
+
+@mixin team-vars($slug, $c) {
+  --team-primary: var(--livery-#{$slug});
+  --team-on: #{on-token($c)};
+  // 積分榜長條：隊色淡淡地鋪在列底。
+  --team-tint: color-mix(in oklab, var(--livery-#{$slug}) 16%, transparent);
 }
 
 // --site-* 只掛在 <body>，所以卡片自己的 data-team 蓋不掉它。
-// tilt 的高光要用「目前選到的隊」的顏色，不是卡片自己的隊色，靠這組區分。
-@mixin site-vars($c) {
-  --site-primary: #{map.get($c, primary)};
-  --site-accent: #{map.get($c, accent)};
-  --site-glare: #{rgba(map.get($c, primary), 0.28)};
+// 全站強調色用「目前選到的隊」，卡片自己的隊色用 --team-*，靠這組區分。
+@mixin site-vars($slug, $c) {
+  --site-primary: var(--livery-#{$slug});
+  --site-on: #{on-token($c)};
 }
 
 // 預設 = Red Bull，首屏載入就是主場色。
 :root {
-  @include team-vars(map.get($teams, $default-team));
-  @include site-vars(map.get($teams, $default-team));
+  @include team-vars($default-team, map.get($teams, $default-team));
+  @include site-vars($default-team, map.get($teams, $default-team));
 }
 
-// 同一條選擇器同時服務 <body>（整站主題）和 .team-card（卡片自己的隊色）。
+// 同一條選擇器同時服務 <body>（整站主題）和各列／各格（自己的隊色）。
 @each $slug, $config in $teams {
   [data-team="#{$slug}"] {
-    @include team-vars($config);
+    @include team-vars($slug, $config);
   }
 
   body[data-team="#{$slug}"] {
-    @include site-vars($config);
+    @include site-vars($slug, $config);
   }
 }

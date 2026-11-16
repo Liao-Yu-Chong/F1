@@ -1,17 +1,30 @@
-// 中性外殼：碳纖維黑。車隊色由 _teams.scss 疊上來，這裡一律不放品牌色。
+// 專案自己的 token，疊在 Sport 主題（_hallmark-tokens.css）之上。
+// 唯一的強調色是「目前選的車隊色」：--site-* 由 _teams.scss 掛在 <body>。
 :root {
-  --shell-bg: #0a0a0b;
-  --shell-surface: #131418;
-  --shell-raised: #1c1e24;
-  --shell-border: #2b2d33;
+  // 中文沒有對應的 condensed 字，退到 Noto Sans TC 的粗體。
+  --font-display: "Saira Condensed", "Noto Sans TC", sans-serif;
+  --font-body: "Albert Sans", "Noto Sans TC", ui-sans-serif, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
 
-  --text: #ededf0;
-  --text-muted: #9a9ca3;
+  // 墨色帶（頁首、主視覺）上的文字與規則線。
+  --color-on-ink: oklch(97% 0.006 250);
+  --color-on-ink-muted: oklch(76% 0.02 250);
+  --color-rule-on-ink: oklch(34% 0.05 258);
+  --color-focus-on-ink: oklch(97% 0.006 250);
 
-  --radius: 12px;
-  --radius-sm: 6px;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-  --maxw: 1180px;
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --theme-swap: 0.45s var(--ease);
+  // 起跑燈：亮與滅。
+  --color-lamp: oklch(62% 0.235 27);
+  --color-lamp-off: oklch(27% 0.045 260);
+
+  // 方格旗兩色就是墨與紙，不另外定義。
+  --chequer: 14px;
+  --stripe: 6px;
+  --nav-height: 64px;
+}
+
+// 強調色要掛在 <body> 而不是 :root：--site-* 在 body[data-team] 上才換值，
+// 若在 :root 解析，就永遠停在預設的 Red Bull。
+body {
+  --color-accent: var(--site-primary);
+  --color-accent-ink: var(--site-on);
 }

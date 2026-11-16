@@ -6,19 +6,33 @@
     <title>賽道 ｜ F1 Grid</title>
     <meta name="description" content="F1 賽道介紹：長度、圈數、彎道數與賽道特性。" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;900&family=Saira+Condensed:wght@800&display=swap"
+    />
     <link rel="stylesheet" href="assets/css/main.css" />
   </head>
   <body data-team="red-bull" data-page="circuits">
     <main id="main">
-      <section class="section container">
-        <div class="section__head">
-          <h2 class="section__title">2026 賽曆</h2>
-          <p class="section__note" id="circuit-progress"></p>
+      <section class="band band--ink race-head" aria-labelledby="calendar-title">
+        <div class="container race-head__grid">
+          <div class="race-head__text">
+            <h1 class="race-head__title" id="calendar-title">2026 賽曆</h1>
+            <p class="race-head__progress" id="circuit-progress"></p>
+            <p class="race-head__lede">
+              原訂 24 站，沙烏地阿拉伯大獎賽取消；巴林大獎賽改於馬來西亞 Sepang 舉行。
+            </p>
+          </div>
+          <div id="next-race"></div>
         </div>
-        <p class="section__lede">
-          原訂 24 站，沙烏地阿拉伯大獎賽取消；巴林大獎賽改於馬來西亞 Sepang 舉行。
-        </p>
-        <div class="grid grid--circuits" id="circuit-grid"></div>
+      </section>
+
+      <section class="section" aria-label="全部分站">
+        <div class="container">
+          <div class="calendar" id="circuit-grid"></div>
+        </div>
       </section>
     </main>
 

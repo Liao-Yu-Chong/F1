@@ -6,26 +6,36 @@
     <title>積分榜 ｜ F1 Grid</title>
     <meta name="description" content="2026 賽季 F1 車手與車隊即時積分榜。" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;900&family=Saira+Condensed:wght@800&display=swap"
+    />
     <link rel="stylesheet" href="assets/css/main.css" />
   </head>
   <body data-team="red-bull" data-page="standings">
     <main id="main">
-      <section class="section container">
-        <div class="section__head">
-          <h2 class="section__title">積分榜</h2>
-          <p class="section__note" id="standings-status" data-state="loading">載入中…</p>
+      <section class="band band--ink page-head" aria-labelledby="standings-title">
+        <div class="container page-head__inner">
+          <h1 class="page-head__title" id="standings-title">積分榜</h1>
+          <p class="page-head__note" id="standings-status" data-state="loading" role="status">載入中…</p>
         </div>
+      </section>
 
-        <div id="standings-body" class="standings">
-          <section aria-labelledby="driver-standings-title">
-            <h3 class="standings__title" id="driver-standings-title">車手</h3>
-            <ol class="standings__list" id="driver-standings"></ol>
-          </section>
+      <section class="section section--tight">
+        <div class="container">
+          <div id="standings-body" class="standings">
+            <section class="tower" aria-labelledby="driver-standings-title">
+              <h2 class="tower__title" id="driver-standings-title">車手</h2>
+              <ol class="tower__list" id="driver-standings"></ol>
+            </section>
 
-          <section aria-labelledby="team-standings-title">
-            <h3 class="standings__title" id="team-standings-title">車隊</h3>
-            <ol class="standings__list" id="team-standings"></ol>
-          </section>
+            <section class="tower" aria-labelledby="team-standings-title">
+              <h2 class="tower__title" id="team-standings-title">車隊</h2>
+              <ol class="tower__list" id="team-standings"></ol>
+            </section>
+          </div>
         </div>
       </section>
     </main>

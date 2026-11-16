@@ -20,8 +20,13 @@ const NOTE = {
 try {
   const data = await loadStandings();
 
-  driverList.innerHTML = data.drivers.map(renderStanding).join("");
-  teamList.innerHTML = data.teams
+  // gap = 和第一名的積分差，計時塔每列都標。
+  const withGap = (rows) => rows.map((row) => ({ ...row, gap: rows[0].points - row.points }));
+
+  driverList.innerHTML = withGap(data.drivers)
+    .map((row, index) => renderStanding(row, index))
+    .join("");
+  teamList.innerHTML = withGap(data.teams)
     .map((row, index) =>
       renderStanding({ ...row, meta: row.slug ? findTeam(row.slug).base : "" }, index)
     )

@@ -1,7 +1,7 @@
 import { mountShell } from "../shell.js";
 import { teams, findTeam } from "../data/teams.js";
 import { applyTeamTheme, initialTeamSlug } from "../theme.js";
-import { renderHero, renderTeamCard } from "../render.js";
+import { dropBrokenPhotos, renderHero, renderTeamCard } from "../render.js";
 
 mountShell();
 
@@ -13,6 +13,7 @@ const select = (slug) => {
 
   applyTeamTheme(team.slug);
   hero.innerHTML = renderHero(team);
+  dropBrokenPhotos(hero);
   grid.querySelectorAll("[data-slug]").forEach((card) => {
     card.setAttribute("aria-current", String(card.dataset.slug === team.slug));
   });
