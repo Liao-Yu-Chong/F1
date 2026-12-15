@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Index-First",
+  "theme": "sport",
+  "axes": "light/display-condensed/chromatic-team",
+  "hero": "Stage",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "photographs",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "light/condensed/team/stage/slab/mast",
+  "sections": [
+   "hero",
+   "rows",
+   "index",
+   "duel",
+   "starting-grid",
+   "next-race",
+   "calendar",
+   "timing-tower"
+  ],
+  "signature": "start lights that go out and launch the team stripe",
+  "waived": [
+   "37",
+   "3"
+  ],
+  "prompt": "F1 fan guide: teams, drivers, circuits, live standings",
+  "date": "2026-11-16"
+ }
+]
