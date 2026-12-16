@@ -1,3 +1,4 @@
+import { wordmark } from "./brand.js";
 import { initTilt } from "./tilt.js";
 
 // 全站唯一的 header / footer / 導覽來源。四個頁面都呼叫 mountShell()，
@@ -20,7 +21,7 @@ const header = (current) => `
   <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header">
     <div class="container site-header__bar">
-      <a class="brand" href="index.html" aria-label="F1 Grid 首頁">F1 Grid</a>
+      <a class="brand" href="index.html" aria-label="F1 Grid 首頁">${wordmark}</a>
       <nav class="nav" aria-label="主選單">${links(current)}</nav>
     </div>
     <div class="livery" aria-hidden="true"></div>
@@ -32,7 +33,7 @@ const footer = (current) => `
   <footer class="site-footer">
     <div class="finish-line" aria-hidden="true"></div>
     <div class="container site-footer__inner">
-      <a class="site-footer__mark" href="index.html">F1 Grid</a>
+      <a class="site-footer__mark" href="index.html">${wordmark}</a>
       <nav class="site-footer__nav" aria-label="頁尾選單">${links(current)}</nav>
       <p class="site-footer__note">資料為個人整理，非官方網站。車隊色取自各隊 2026 年塗裝。</p>
     </div>

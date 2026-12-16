@@ -20,9 +20,9 @@ a:hover {
   outline-offset: 2px;
 }
 
-// 墨色帶：頁首、主視覺。在這裡面的文字和焦點框一起換色。
+// 主視覺內的文字、分隔線和焦點框一起換色。
 .band--ink {
-  background: var(--color-ink);
+  background: var(--color-band);
   color: var(--color-on-ink);
   --color-focus: var(--color-focus-on-ink);
   --color-muted: var(--color-on-ink-muted);
@@ -148,12 +148,12 @@ a:hover {
   }
 }
 
-// 頁首：墨色實心條（slab），下面一條目前車隊的塗裝色帶。
+// 頁首下方是目前車隊的塗裝色帶。
 .site-header {
   position: sticky;
   inset-block-start: 0;
   z-index: var(--z-sticky-nav);
-  background: var(--color-ink);
+  background: var(--color-band);
   color: var(--color-on-ink);
   --color-focus: var(--color-focus-on-ink);
 }
@@ -164,6 +164,19 @@ a:hover {
   justify-content: space-between;
   gap: var(--space-lg);
   min-block-size: var(--nav-height);
+}
+
+.brand,
+.site-footer__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.brand__logo {
+  flex: none;
+  inline-size: 45px;
+  block-size: auto;
 }
 
 .brand {
@@ -223,7 +236,7 @@ a:hover {
 
 // 頁尾：方格旗終點線，下面是大字的 wordmark（mast）和連結。
 .site-footer {
-  background: var(--color-paper-2);
+  background: var(--color-footer);
 }
 
 .finish-line {
@@ -273,11 +286,30 @@ a:hover {
 }
 
 @media (max-width: 40rem) {
+  .brand {
+    gap: var(--space-xs);
+
+    .brand__logo {
+      inline-size: 32px;
+    }
+  }
+
   .nav {
-    gap: var(--space-md);
+    gap: var(--space-sm);
   }
 
   .site-footer__inner {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 22rem) {
+  .site-header__bar {
+    gap: var(--space-sm);
+  }
+
+  .nav {
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
   }
 }

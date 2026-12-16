@@ -330,7 +330,7 @@
   min-block-size: min(70dvh, 600px);
   overflow: clip;
   border-radius: var(--radius-card);
-  background: var(--color-ink-2);
+  background: var(--color-band-card);
   border-block-end: calc(var(--stripe) * 2) solid var(--color-accent);
   transition: border-color var(--dur-long) var(--ease-in-out);
 }
@@ -526,7 +526,7 @@
   gap: var(--space-md);
   padding: var(--space-xl);
   border-radius: var(--radius-card);
-  background: var(--color-ink-2);
+  background: var(--color-band-card);
 }
 
 .next-race__gp {

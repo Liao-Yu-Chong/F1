@@ -6,7 +6,10 @@
   --font-body: "Albert Sans", "Noto Sans TC", ui-sans-serif, sans-serif;
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;
 
-  // 墨色帶（頁首、主視覺）上的文字與規則線。
+  // 頁首、主視覺與其內層卡片；車隊塗裝另外跟著 data-team 走。
+  --color-band: var(--color-ink);
+  --color-band-card: var(--color-ink-2);
+  --color-footer: var(--color-paper-2);
   --color-on-ink: oklch(97% 0.006 250);
   --color-on-ink-muted: oklch(76% 0.02 250);
   --color-rule-on-ink: oklch(34% 0.05 258);
@@ -20,6 +23,17 @@
   --chequer: 14px;
   --stripe: 6px;
   --nav-height: 64px;
+
+  @media (prefers-color-scheme: light) {
+    --color-band: var(--color-paper);
+    --color-band-card: var(--color-paper-2);
+    --color-footer: var(--color-paper);
+    --color-on-ink: var(--color-ink);
+    --color-on-ink-muted: #455068;
+    --color-rule-on-ink: #c8d0dd;
+    --color-focus-on-ink: var(--color-ink);
+    --color-lamp-off: #ced4de;
+  }
 }
 
 // 強調色要掛在 <body> 而不是 :root：--site-* 在 body[data-team] 上才換值，
