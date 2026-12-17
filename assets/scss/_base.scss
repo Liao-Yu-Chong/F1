@@ -1,315 +1,236 @@
-// 全站共用：字、按鈕、色帶、頁首頁尾。顏色一律走 token（_tokens.scss / _hallmark-tokens.css）。
-
+html { scroll-padding-top: var(--nav-height); }
 body {
-  font-synthesis: none;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+button { cursor: pointer; background: none; border: 0; padding: 0; color: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+::selection { color: #111; background: #ff9a69; }
+.icon { width: 1.25em; height: 1.25em; flex: none; }
+.slashes, .chequer {
+  display: inline-block;
+  transform: skewX(-18deg);
+  flex-shrink: 0;
+}
+.slashes {
+  background: repeating-linear-gradient(90deg, var(--signal) 0 5px, transparent 5px 8px);
+  width: 21px;
+  height: .94em;
+}
+.chequer {
+  width: 24px;
+  height: 16px;
+  background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%) 0 0 / 8px 8px;
 }
 
-h1,
-h2,
-h3 {
-  text-transform: uppercase;
-  line-height: 1.02;
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-// 主視覺內的文字、分隔線和焦點框一起換色。
-.band--ink {
-  background: var(--color-band);
-  color: var(--color-on-ink);
-  --color-focus: var(--color-focus-on-ink);
-  --color-muted: var(--color-on-ink-muted);
-  --color-rule: var(--color-rule-on-ink);
-}
-
-.section {
-  padding-block: var(--section-gap-s);
-}
-
-.section--tight {
-  padding-block: var(--space-2xl) var(--section-gap-s);
-}
-
+.section { padding-block: var(--section-gap-s); }
+.section--tight { padding-top: 40px; }
 .section__head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-md) var(--space-xl);
-  margin-block-end: var(--space-2xl);
+  gap: 8px 24px;
+  margin-bottom: 32px;
 }
-
-.section__note {
-  color: var(--color-muted);
+.section__title, .tower__title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-style: italic;
+  &::before {
+    content: "";
+    width: .26em;
+    height: .88em;
+    background: var(--team-ink);
+    transform: skewX(-17deg);
+  }
 }
-
+.section__note { color: var(--color-muted); font-size: .94rem; }
 .figure {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-weight: 850;
+  font-style: italic;
+  font-stretch: 90%;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
-
 .credit {
-  font-size: var(--text-xs);
+  font-size: .75rem;
   color: var(--color-muted);
-
-  a {
-    color: inherit;
-  }
+  overflow-wrap: anywhere;
 }
-
 .flag {
   display: inline-block;
-  inline-size: 20px;
-  block-size: 15px;
-  margin-inline-end: var(--space-xs);
+  width: 20px;
+  height: 15px;
+  margin-right: 8px;
   vertical-align: -2px;
   border-radius: 2px;
-  outline: 1px solid var(--color-rule);
-  outline-offset: -1px;
+  box-shadow: 0 0 0 1px #7773;
 }
-
 .tag {
-  display: inline-block;
-  padding: var(--space-3xs) var(--space-xs);
-  border-radius: var(--radius-pill);
+  padding: 3px 8px;
+  border-radius: 4px;
   background: var(--color-paper-3);
-  color: var(--color-ink);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-size: .8125rem;
+  font-weight: 700;
 }
-
-.tag--next {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-}
-
-// 按鈕：Sport 的那一對控制項。全站只有 primary 一種實心按鈕。
+.tag--next { background: var(--team-ink); color: var(--color-paper); }
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: 48px;
-  padding: var(--space-sm) var(--space-lg);
-  border: var(--rule-bar) solid transparent;
-  border-radius: var(--radius-card);
-  font: var(--display-weight) var(--text-lg) / 1.1 var(--font-display);
-  text-transform: uppercase;
+  min-height: 46px;
+  gap: 20px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: .97rem;
   text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color var(--dur-micro) var(--ease-out),
-    transform var(--dur-micro) var(--ease-out);
-
-  &:active {
-    transform: translateY(1px);
-  }
-
-  &:disabled,
-  &[aria-disabled="true"] {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
+  transition: transform .34s var(--bounce), box-shadow .25s;
+  .icon { transition: transform .36s var(--ease-out); }
+  &:hover .icon { transform: translateX(4px); }
+  &:active { transform: scale(.94); transition-duration: 80ms; }
 }
-
 .btn--primary {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  // 白色系車隊（Cadillac）在紙上需要一圈邊才看得出按鈕。
-  box-shadow: inset 0 0 0 1px var(--color-rule);
-
-  &:hover {
-    background: color-mix(in oklab, var(--color-accent) 84%, var(--color-ink));
-  }
+  background: var(--signal);
+  color: #111317;
+  box-shadow: inset 0 1px 2px #ffffff73, inset 0 -2px 1px #9c290b54, 0 3px 5px #1111;
+  &:hover { box-shadow: inset 0 1px 2px #ffffff73, inset 0 -2px 1px #9c290b54, 0 5px 18px #ff5c193b; }
 }
-
 .skip-link {
   position: absolute;
-  inset-block-start: var(--space-xs);
-  inset-inline-start: var(--space-xs);
+  top: 8px;
+  left: var(--gutter);
   z-index: var(--z-tooltip);
-  padding: var(--space-xs) var(--space-md);
-  border-radius: var(--radius-card);
+  padding: 8px 16px;
   background: var(--color-paper);
-  color: var(--color-ink);
   transform: translateY(-200%);
-
-  &:focus-visible {
-    transform: none;
-  }
+  &:focus-visible { transform: none; }
 }
 
-// 頁首下方是目前車隊的塗裝色帶。
 .site-header {
   position: sticky;
-  inset-block-start: 0;
+  top: 0;
   z-index: var(--z-sticky-nav);
-  background: var(--color-band);
-  color: var(--color-on-ink);
-  --color-focus: var(--color-focus-on-ink);
+  border-bottom: 1px solid var(--color-rule);
+  background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+  backdrop-filter: blur(24px) saturate(150%);
 }
-
 .site-header__bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-lg);
-  min-block-size: var(--nav-height);
+  min-height: var(--nav-height);
 }
-
-.brand,
-.site-footer__mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.brand__logo {
-  flex: none;
-  inline-size: 45px;
-  block-size: auto;
-}
-
 .brand {
-  font: var(--display-weight) var(--text-xl) / 1 var(--font-display);
+  width: fit-content;
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  font: italic 900 1.46rem / 1 var(--font-display);
+  font-stretch: 115%;
+  letter-spacing: -.05em;
+  text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-  color: inherit;
-  text-decoration: none;
 }
-
-.nav {
+.brand__logo { width: 49px; }
+.nav, .site-footer__nav {
   display: flex;
-  gap: var(--space-lg);
-
+  gap: clamp(20px, 2.8vw, 48px);
+  a {
+    color: var(--color-muted);
+    text-decoration: none;
+    font-size: .98rem;
+    font-weight: 700;
+    white-space: nowrap;
+    &:hover, &[aria-current] { color: var(--color-ink); }
+  }
+}
+.nav {
+  align-self: stretch;
   a {
     position: relative;
-    padding-block: var(--space-xs);
-    color: var(--color-on-ink-muted);
-    font-weight: 500;
-    white-space: nowrap;
-    text-decoration: none;
-    transition: color var(--dur-micro) var(--ease-out);
-
+    display: grid;
+    place-items: center;
     &::after {
       content: "";
       position: absolute;
-      inset-inline: 0;
-      inset-block-end: calc(var(--space-2xs) * -1);
-      block-size: var(--space-2xs);
-      background: var(--color-accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform var(--dur-short) var(--ease-out);
+      bottom: -1px;
+      inset-inline: -3px;
+      height: 4px;
+      background: var(--signal);
+      transform: skewX(-24deg) scaleX(0);
+      transition: transform .32s var(--ease-out);
     }
-
-    &:hover,
-    &[aria-current="page"] {
-      color: var(--color-on-ink);
-    }
-
-    &:hover::after,
-    &[aria-current="page"]::after {
-      transform: scaleX(1);
-    }
-
-    &:active {
-      color: var(--color-on-ink-muted);
-    }
+    &:hover::after, &[aria-current]::after { transform: skewX(-24deg); }
   }
 }
-
-.livery {
-  block-size: var(--stripe);
-  background: var(--color-accent);
-  transition: background-color var(--dur-long) var(--ease-in-out);
+.site-header__tools, .season {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
 }
-
-// 頁尾：方格旗終點線，下面是大字的 wordmark（mast）和連結。
+.season { font-size: .91rem; font-weight: 750; gap: 10px; white-space: nowrap; }
+.appearance, .step, .start-test form button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--inset);
+  transition: transform .38s var(--bounce), background .25s, color .25s;
+  &:hover { transform: scale(1.07); background: var(--color-paper-2); }
+  &:active { transform: scale(.9); transition-duration: 70ms; }
+}
 .site-footer {
-  background: var(--color-footer);
+  border-top: 1px solid var(--color-rule);
+  padding-block: clamp(36px,5vw,60px);
+  background: var(--color-paper-2);
 }
-
-.finish-line {
-  block-size: calc(var(--chequer) * 2);
-  background: repeating-conic-gradient(var(--color-ink) 0 25%, var(--color-paper) 0 50%) 0 0 /
-    calc(var(--chequer) * 2) calc(var(--chequer) * 2);
-}
-
 .site-footer__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-xl) var(--gap-columns);
-  padding-block: var(--space-3xl) var(--space-2xl);
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
 }
-
-.site-footer__mark {
-  font: var(--display-weight) clamp(3.5rem, 9vw, 8.5rem) / 1 var(--font-display);
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--color-ink);
+.site-footer__note { font-size: .85rem; color: var(--color-muted); }
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
+  font-size: .9rem;
+  font-weight: 700;
   text-decoration: none;
+  .icon { transform: rotate(-90deg); }
 }
-
-.site-footer__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md) var(--space-lg);
-
-  a {
-    color: var(--color-ink);
-    white-space: nowrap;
-
-    &:active {
-      color: var(--color-muted);
-    }
-  }
+@media(max-width: 48rem) {
+  .site-header__bar { grid-template-columns: 1fr auto; grid-template-rows: 56px 44px; }
+  .brand { font-size: 1.12rem; gap: 7px; }
+  .brand__logo { width: 37px; }
+  .nav { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; }
+  .nav a, .site-footer__nav a { font-size: .9rem; }
+  .site-header__tools { gap: 12px; }
+  .season { font-size: .8rem; }
+  .appearance { width: 37px; height: 37px; }
+  .site-footer__nav { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; }
+  .site-footer__note { grid-column: 1/-1; }
+  .to-top { grid-area: 1 / 2; }
 }
+@media(max-width: 23rem) { .season .chequer { display: none; } }
 
-.site-footer__note {
-  grid-column: 1 / -1;
-  padding-block-start: var(--space-md);
-  border-block-start: var(--rule-hair) solid var(--color-rule);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-@media (max-width: 40rem) {
-  .brand {
-    gap: var(--space-xs);
-
-    .brand__logo {
-      inline-size: 32px;
-    }
+// 不讓通用的極短 transition-duration 在調整視窗時意外套用到所有屬性。
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-property: none !important;
+    animation-name: none !important;
   }
-
-  .nav {
-    gap: var(--space-sm);
-  }
-
-  .site-footer__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 22rem) {
-  .site-header__bar {
-    gap: var(--space-sm);
-  }
-
-  .nav {
-    gap: var(--space-xs);
-    font-size: var(--text-sm);
-  }
+  .grid-slot:hover { transform: none; }
 }

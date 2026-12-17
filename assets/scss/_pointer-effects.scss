@@ -1,0 +1,80 @@
+:root { --pointer-accent: var(--signal); }
+:where(.appearance, .btn, .launch-test, .lineup__panel, .race-picker__buttons,
+  .race-picker__buttons button, .hero__pair, .team-row, .next-race, .circuit-card,
+  .switch, .switch button, .switch a, dialog form button) { position: relative; }
+:is(.appearance, .step, .lineup__panel, .race-picker__buttons, .next-race, dialog, dialog form button) > .pointer-light {
+  inset: -1px;
+}
+
+/* Pointer effects use their own layer, leaving crop marks, hover states
+   and both pseudo-elements of each control available to its own design. */
+.pointer-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  color: var(--color-ink);
+  border-color: var(--pointer-accent);
+  outline-color: var(--color-paper);
+}
+.pointer-fx canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+html:not(.has-trail) .pointer-fx canvas { display: none; }
+html.has-trail, html.has-trail *, html.has-trail dialog::backdrop { cursor: none !important; }
+
+.pointer-light, .pointer-light::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.pointer-light {
+  z-index: 3;
+  background: radial-gradient(260px circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--pointer-accent) 7%, transparent), transparent 70%);
+}
+.pointer-light::before {
+  content: '';
+  padding: 1px;
+  background: radial-gradient(180px circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--pointer-accent) 85%, transparent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.pointer-ripple {
+  position: absolute;
+  width: 176px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.pointer-ripple::before, .pointer-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: pointer-wave 850ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.pointer-ripple::before {
+  background: light-dark(color-mix(in srgb, var(--pointer-accent) 12%, transparent), #f5f6fb24);
+}
+.pointer-ripple::after {
+  border: 2px solid color-mix(in srgb, var(--pointer-accent) 60%, transparent);
+  animation-delay: 120ms;
+}
+@keyframes pointer-wave {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  .pointer-fx, .pointer-light { display: none; }
+}

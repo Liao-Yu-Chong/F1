@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "sass:list";
 
 // 全站唯一的車隊色來源。JS 不碰 hex，只切 data-team。
 // on = 疊在 primary 上的文字色，照 WCAG 對比挑，不是手感。
@@ -18,12 +19,28 @@ $teams: (
 
 $default-team: red-bull;
 
+// 側視插畫的車漆、飾帶、字樣和淺色／深色版的隊名。
+// 車漆不一定是計時塔用的識別色（例如 Red Bull 的深藍車身）。
+$paint: (
+  red-bull: (#102258, #ec1435, #ffcb04, white, #112453, #a2bbff),
+  ferrari: (#e30822, white, #ffde02, white, #d40820, #ff4656),
+  mclaren: (#ff8000, #131519, #66e5ff, #15161a, #e96300, #ff902b),
+  mercedes: (#a8b4b7, #00e5c2, #11181d, #10171b, #007c71, #39ebd1),
+  aston-martin: (#00645e, #cbfa0b, #e2f94e, white, #00645e, #4fd1bc),
+  alpine: (#1686ed, #ff91c4, #141d31, white, #134ec0, #55adff),
+  williams: (#103caa, #14bdff, white, white, #133da6, #72b9ff),
+  racing-bulls: (#f6f7fa, #2039b2, #ff2439, #1a30a1, #243cb2, #95aafe),
+  haas: (#e4e6ec, #d90926, #151519, #d90926, #b7162c, #ff5965),
+  audi: (#b3b7be, #ff1538, #111216, #14161b, #4a4e52, #d0d3d6),
+  cadillac: (#23252c, #f3f3f3, #c8a059, white, #21232b, #f2f2f4)
+);
+
 // 隊色本身是品牌值，全部宣告在 :root 當 token（--livery-<slug>）；
 // 下面的 [data-team] 只引用 token，不再出現色碼。
 // on 只有兩種：淺字（紙色）或深字（墨色），都走主題 token。
 :root {
   --color-on-livery-light: oklch(98.5% 0.004 250);
-  --color-on-livery-dark: var(--color-ink);
+  --color-on-livery-dark: #101217;
 
   @each $slug, $c in $teams {
     --livery-#{$slug}: #{map.get($c, primary)};
@@ -38,6 +55,11 @@ $default-team: red-bull;
 }
 
 @mixin team-vars($slug, $c) {
+  $colors: map.get($paint, $slug);
+  @each $i, $key in (1: paint, 2: stripe, 3: tip, 4: decal, 5: title-light, 6: title-dark) {
+    --car-#{$key}: #{list.nth($colors, $i)};
+  }
+  --team-ink: light-dark(var(--car-title-light), var(--car-title-dark));
   --team-primary: var(--livery-#{$slug});
   --team-on: #{on-token($c)};
   // 積分榜長條：隊色淡淡地鋪在列底。

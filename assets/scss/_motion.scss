@@ -1,5 +1,4 @@
-// 動態只有三種：起跑燈、熄燈後衝出去的車隊色帶、資料列依序進場。
-// 全部只動 transform 和 opacity；系統要求減少動態時直接顯示終點狀態。
+// 共用的起跑燈、車手進場與積分長條。車身和輪圈的動態在 _garage.scss。
 :root {
   // 臨界阻尼曲線（scripts/gen-springs.mjs 產生），不過衝：
   // 長條會過衝就代表一度顯示超過實際分數，資料視覺化的動畫不能超過終值。
@@ -26,12 +25,6 @@
   }
 }
 
-@keyframes launch {
-  from {
-    transform: scaleX(0);
-  }
-}
-
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -51,11 +44,6 @@
   animation-delay: calc(var(--lamp-first) + var(--i, 0) * var(--lamp-step));
   animation-duration: calc(var(--lights-out) - var(--lamp-first) - var(--i, 0) * var(--lamp-step));
   animation-timing-function: linear;
-}
-
-@mixin launches {
-  transform-origin: left;
-  animation: launch 0.5s var(--ease-out) var(--lights-out) backwards;
 }
 
 @mixin rises($step: 35ms) {

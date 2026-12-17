@@ -5,7 +5,7 @@
 //   抓成功 → 存進 sessionStorage 當快取
 //   抓失敗 → 有快取就用快取並標記 stale，畫面照常顯示但會註明資料時間
 //   抓失敗且無快取 → 丟出錯誤，由頁面顯示錯誤狀態
-const BASE = "https://api.jolpi.ca/ergast/f1/current";
+const BASE = "https://api.jolpi.ca/ergast/f1/2026";
 const TTL_MS = 10 * 60 * 1000;
 
 // Jolpica 的 constructorId 對到我們的車隊 slug，主題色靠這個掛上去。
@@ -41,7 +41,7 @@ const store = {
 };
 
 const fetchList = async (kind) => {
-  const res = await fetch(`${BASE}/${kind}.json?limit=40`);
+  const res = await fetch(`${BASE}/${kind}.json?limit=40`, { signal: AbortSignal.timeout(10000) });
   if (!res.ok) throw new Error(`${kind} → HTTP ${res.status}`);
 
   const list = (await res.json()).MRData.StandingsTable.StandingsLists[0];
@@ -85,7 +85,7 @@ const shape = (driverList, teamList) => {
 };
 
 export const loadStandings = async () => {
-  const cached = store.read("f1:standings");
+  const cached = store.read("f1:standings:2026");
 
   if (cached && Date.now() - cached.fetchedAt < TTL_MS) {
     return { ...cached, source: "cache" };
@@ -98,7 +98,7 @@ export const loadStandings = async () => {
     ]);
 
     const data = shape(driverList, teamList);
-    store.write("f1:standings", data);
+    store.write("f1:standings:2026", data);
     return { ...data, source: "live" };
   } catch (error) {
     if (cached) return { ...cached, source: "stale", error: error.message };

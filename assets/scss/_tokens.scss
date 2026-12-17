@@ -1,44 +1,58 @@
-// 專案自己的 token，疊在 Sport 主題（_hallmark-tokens.css）之上。
-// 唯一的強調色是「目前選的車隊色」：--site-* 由 _teams.scss 掛在 <body>。
-:root {
-  // 中文沒有對應的 condensed 字，退到 Noto Sans TC 的粗體。
-  --font-display: "Saira Condensed", "Noto Sans TC", sans-serif;
-  --font-body: "Albert Sans", "Noto Sans TC", ui-sans-serif, sans-serif;
-  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
-
-  // 頁首、主視覺與其內層卡片；車隊塗裝另外跟著 data-team 走。
-  --color-band: var(--color-ink);
-  --color-band-card: var(--color-ink-2);
-  --color-footer: var(--color-paper-2);
-  --color-on-ink: oklch(97% 0.006 250);
-  --color-on-ink-muted: oklch(76% 0.02 250);
-  --color-rule-on-ink: oklch(34% 0.05 258);
-  --color-focus-on-ink: oklch(97% 0.006 250);
-
-  // 起跑燈：亮與滅。
-  --color-lamp: oklch(62% 0.235 27);
-  --color-lamp-off: oklch(27% 0.045 260);
-
-  // 方格旗兩色就是墨與紙，不另外定義。
-  --chequer: 14px;
-  --stripe: 6px;
-  --nav-height: 64px;
-
-  @media (prefers-color-scheme: light) {
-    --color-band: var(--color-paper);
-    --color-band-card: var(--color-paper-2);
-    --color-footer: var(--color-paper);
-    --color-on-ink: var(--color-ink);
-    --color-on-ink-muted: #455068;
-    --color-rule-on-ink: #c8d0dd;
-    --color-focus-on-ink: var(--color-ink);
-    --color-lamp-off: #ced4de;
+@each $style in normal, italic {
+  @font-face {
+    font-family: Archivo;
+    src: url("../fonts/archivo/archivo-latin-standard-#{$style}.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: $style;
+    font-display: swap;
   }
 }
 
-// 強調色要掛在 <body> 而不是 :root：--site-* 在 body[data-team] 上才換值，
-// 若在 :root 解析，就永遠停在預設的 Red Bull。
+:root {
+  color-scheme: light dark;
+  &[data-mode="light"] { color-scheme: light; }
+  &[data-mode="dark"] { color-scheme: dark; }
+  --font-body: Archivo, "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-outlier: var(--font-body);
+  --tracking-display: -.035em;
+  --display-weight: 850;
+  --color-paper: light-dark(#f4f6f8, #111318);
+  --color-paper-2: light-dark(#fff, #1e222a);
+  --color-paper-3: light-dark(#e3e6eb, #30343e);
+  --color-ink: light-dark(#12151b, #f5f7fb);
+  --color-ink-2: light-dark(#232732, #d5d8e1);
+  --color-muted: light-dark(#565f6e, #adb5c5);
+  --color-rule: light-dark(#ced3dd, #363b46);
+  --color-rule-2: light-dark(#989fa9, #626978);
+  --color-band: var(--color-paper);
+  --color-band-card: var(--color-paper-2);
+  --color-on-ink: var(--color-ink);
+  --color-on-ink-muted: var(--color-muted);
+  --color-rule-on-ink: var(--color-rule);
+  --signal: #ff601c;
+  --color-focus: light-dark(#bf3a00, #ff8858);
+  --glass: light-dark(#ffffffa8, #282d37aa);
+  --rim: light-dark(#fff, #ffffff22);
+  --inset: inset 0 1px 1px var(--rim);
+  --shadow: var(--inset), 0 2px 4px #10162c09, 0 14px 36px -16px #10162c2b;
+  --bounce: cubic-bezier(.22, 1.6, .35, 1);
+  --radius-card: 16px;
+  --radius-pill: 6px;
+  --stripe: 5px;
+  --gutter: clamp(18px, 5vw, 88px);
+  --container: 1632px;
+  --section-gap-s: clamp(48px, 6vw, 88px);
+  --nav-height: 78px;
+  --text-section: clamp(1.75rem, 3vw, 2.625rem);
+  --text-lead: clamp(1rem, 1.3vw, 1.25rem);
+
+  @media(max-width: 48rem) { --nav-height: 100px; }
+}
+
 body {
   --color-accent: var(--site-primary);
   --color-accent-ink: var(--site-on);
+  --wash: color-mix(in srgb, var(--team-primary) 12%, transparent);
 }

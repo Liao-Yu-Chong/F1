@@ -1,0 +1,396 @@
+.garage {
+  --dot: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(20px, 3.4vh, 46px) 48px;
+  background: radial-gradient(ellipse 78% 52% at 50% 47%, var(--wash), transparent);
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(var(--dot) .8px, transparent 1px) center / 22px 22px;
+    mask-image: linear-gradient(#0009 0%, #000 42%, transparent 86%);
+  }
+}
+.garage__tools, .lap-count, .launch-test, .swatches {
+  display: flex;
+  align-items: center;
+}
+.garage__tools { justify-content: space-between; }
+.lap-count {
+  gap: 10px;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  b { font-size: 1.6rem; color: var(--color-ink); font-weight: 900; }
+  .slashes { margin-right: 3px; height: 19px; }
+}
+.launch-test {
+  gap: 10px;
+  min-height: 44px;
+  font-size: .88rem;
+  font-weight: 700;
+  &:hover .lights__lamp { background: #f1221f; }
+  &:active { transform: scale(.96); }
+}
+.launch-test__lights { display: flex; }
+.launch-test .lights {
+  padding: 6px 9px;
+  gap: 5px;
+  border-radius: 7px;
+  background: #16171d;
+  .lights__lamp {
+    width: 10px;
+    height: 10px;
+    background: #803333;
+    box-shadow: inset 0 1px 2px #fff3;
+  }
+}
+
+// 車名和車身共用寬度座標，準線對齊兩輪軸心。
+.runway {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  margin-block: clamp(10px, 2vh, 32px) 0;
+  --width: 84%;
+}
+.runway__grid {
+  position: absolute;
+  inset: -4% 0 -8%;
+  pointer-events: none;
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, var(--dot) 1px, transparent 1px) 25.1% 0 / 1px 100% no-repeat,
+      linear-gradient(90deg, var(--dot) 1px, transparent 1px) 76.6% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--dot), var(--dot)) 0 67% / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--dot) 0 1px, transparent 1px 10px) center 67% / 100% 8px no-repeat;
+    mask-image: linear-gradient(transparent, black 42% 88%, transparent);
+  }
+  &::after {
+    background: radial-gradient(circle, var(--team-ink) 1px, transparent 1.4px) center / 22px 22px;
+    mask-image: radial-gradient(140px circle at var(--glare-x,50%) var(--glare-y,50%), #0009, transparent);
+    opacity: 0;
+  }
+  @media (hover:hover) { .runway:hover &::after { opacity: 1; } }
+}
+.runway__art { width: var(--width); margin-inline: auto; position: relative; }
+.marque {
+  color: var(--team-ink);
+  max-width: none;
+  text-transform: uppercase;
+  margin: 0;
+  svg { width: 100%; overflow: visible; }
+  text {
+    font: italic 900 252px / 1 var(--font-display);
+    letter-spacing: -6px;
+    fill: currentColor;
+  }
+}
+.machine {
+  position: relative;
+  margin-top: -4%;
+  pointer-events: none;
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 83% 0 -6%;
+    background: radial-gradient(ellipse, #04071366, transparent 68%);
+    filter: blur(7px);
+  }
+  &::after {
+    inset: 90% 0 0;
+    background:
+      radial-gradient(ellipse 10% 44% at 20.3% 50%, #000d 5%, transparent),
+      radial-gradient(ellipse 10% 44% at 81.6% 50%, #000d 5%, transparent),
+      radial-gradient(ellipse 52% 50% at 50% 47%, #000a, transparent);
+    filter: blur(2px);
+  }
+}
+.racecar { position: relative; width: 100%; z-index: 1; }
+.step {
+  position: absolute;
+  top: 63%;
+  translate: 0 -50%;
+  inline-size: clamp(48px,4.5vw,72px);
+  block-size: auto;
+  aspect-ratio: 1;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  font-size: clamp(1.2rem,1.65vw,1.65rem);
+  &:hover { background: var(--color-ink); color: var(--color-paper); }
+}
+.step--prev { left: 0; .icon { rotate: 180deg; } }
+.step--next { right: 0; }
+.swatches {
+  margin-block: clamp(22px, 3.3vh, 50px) clamp(28px, 5vh, 68px);
+  justify-content: center;
+  gap: clamp(3px,.58vw,10px);
+}
+.swatch {
+  position: relative;
+  width: clamp(34px,3.6vw,60px);
+  height: 44px;
+  display: grid;
+  align-items: center;
+}
+.swatch__paint {
+  position: relative;
+  height: clamp(16px,1.45vw,23px);
+  transform: skewX(-23deg);
+  border-radius: 3px;
+  background: linear-gradient(90deg,var(--car-paint) 62%,var(--car-stripe) 62% 84%,var(--car-tip) 84%);
+  box-shadow: inset 0 1px 2px #ffffff42, inset 0 0 0 1px #14182636, 0 2px 3px #0a182c20;
+  transition: transform .35s var(--bounce);
+  .swatch[aria-pressed="true"] & { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  .swatch:hover & { transform: skewX(-23deg) translateY(-4px); }
+  .swatch:active & { transform: skewX(-23deg) scale(.85); transition-duration: 70ms; }
+}
+.swatch__name {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: .82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  .swatch:focus-visible & { opacity: 1; }
+  @media(hover: hover) { .swatch:hover & { opacity: 1; } }
+}
+
+.lineup__panel {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  align-items: stretch;
+  border: 1px solid var(--rim);
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+.lineup__team {
+  padding: clamp(22px, 2vw, 36px);
+  align-self: center;
+  h2 { font-size: clamp(1.32rem,1.9vw,1.92rem); line-height: 1.1; font-weight: 850; text-wrap: pretty; }
+  p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-block: 8px 20px;
+    font-size: .94rem;
+    color: var(--color-muted);
+  }
+  .btn { min-height: 42px; font-size: .92rem; padding-block: 8px; }
+}
+.seat {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 20px;
+    background: radial-gradient(170px circle at var(--glare-x,50%) var(--glare-y,50%), var(--wash), transparent);
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  &:before {
+    content: "";
+    position: absolute;
+    inset: 15% auto 15% 0;
+    width: 1px;
+    background: var(--color-rule);
+  }
+  .icon {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    transition: transform .3s var(--ease-out);
+  }
+  &:hover, &:focus-visible {
+    &::after { opacity: 1; }
+    .icon { transform: translate(3px, -3px); }
+    .seat__portrait img { transform: scale(1.05); }
+    .seat__name { color: var(--team-ink); }
+  }
+}
+.seat__info { display: grid; gap: 7px; padding: 20px 12px 20px 0; }
+.seat__portrait {
+  align-self: stretch;
+  position: relative;
+  overflow: clip;
+  img {
+    position: absolute;
+    height: 98%;
+    width: 93%;
+    bottom: 0;
+    left: 4%;
+    object-fit: contain;
+    object-position: center bottom;
+    transform-origin: center bottom;
+    transition: transform .5s var(--ease-out);
+  }
+}
+.seat__number {
+  font: italic 900 clamp(2.5rem, 3.8vw, 4rem) / 1 var(--font-display);
+  font-stretch: 115%;
+  letter-spacing: -.065em;
+  color: var(--team-ink);
+}
+.seat__name { font-size: clamp(1rem,1.36vw,1.45rem); line-height: 1.18; letter-spacing: -.025em; }
+.seat__name strong { font-weight: 850; }
+.seat__country { color: var(--color-muted); font-size: .91rem; }
+.lineup .credit { margin-top: 16px; text-align: end; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marque { animation: stencil .58s var(--ease-out) both; }
+  .racecar { animation: roll-in .65s var(--ease-out) both; }
+  .rotor { animation: rotate-tire .65s var(--ease-out) both; }
+  .seat__portrait img { animation: rise-in .5s var(--ease-out) backwards; }
+  .seat:last-of-type img { animation-delay: 70ms; }
+}
+@keyframes stencil {
+  from { clip-path: polygon(-30% 0, 10% 0, -10% 100%, -30% 100%); transform: translateY(15%); }
+  to { clip-path: polygon(-30% 0, 130% 0, 110% 100%, -30% 100%); }
+}
+@keyframes roll-in {
+  from { transform: translateX(calc(39% * var(--direction))); opacity: 0; }
+  24% { opacity: 1; }
+}
+@keyframes rotate-tire {
+  from { transform: rotate(calc(322deg * var(--direction))); }
+}
+
+.start-test {
+  position: relative;
+  margin: auto;
+  border-radius: 24px;
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--shadow);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  width: min(480px, 92vw);
+  padding: clamp(24px, 5vw, 44px);
+  text-align: center;
+  &::backdrop { background: #06091399; backdrop-filter: blur(10px); }
+  form { display: flex; position: absolute; right: 14px; top: 14px; }
+  h2 { font-size: 1.7rem; margin-bottom: 18px; }
+  p { color: var(--color-muted); font-size: .94rem; }
+  .lights {
+    margin-top: 24px;
+    border-radius: 14px;
+    padding: 14px;
+    background: #0c0e11;
+    gap: clamp(6px,1vw,12px);
+  }
+  .lights__lamp {
+    width: clamp(26px, 8vw, 48px);
+    height: auto;
+    aspect-ratio: 1;
+    background: #302327;
+    box-shadow: inset 0 2px 5px #000b;
+    &::after { animation: none; }
+    &.on { background: #ff151d; box-shadow: 0 0 16px #ff102696, inset 0 2px 6px #ff8585; }
+  }
+  output {
+    display: grid;
+    place-items: center;
+    min-height: 86px;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+  .btn { width: 100%; }
+}
+body:has(.start-test[open]) { overflow: hidden; }
+
+@media(min-width: 64.01rem) and (min-aspect-ratio: 17/10) {
+  .garage { padding-top: 16px; }
+  .runway { margin-top: 0; --width: clamp(72%, 137vh, 84%); }
+  .swatches { margin-block: 16px 24px; }
+}
+@media(max-width: 64rem) {
+  .lineup__panel { grid-template-columns: 1fr 1fr; }
+  .lineup__team {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 12px;
+    border-bottom: 1px solid var(--color-rule);
+    p { margin: 0; }
+    .btn { grid-area: 1 / 2 / 3 / 3; }
+  }
+  .seat:first-of-type::before { content: none; }
+  .step { top: 66%; }
+}
+@media(max-width: 48rem) {
+  .garage { padding-block: 16px 32px; }
+  .lap-count { gap: 6px; font-size: .88rem; b { font-size: 1.2rem; } .slashes { height: 15px; } }
+  .launch-test { gap: 7px; font-size: .82rem; }
+  .runway {
+    --width: 100%;
+    margin-block: clamp(20px,4.5vh,36px) 0;
+    padding-bottom: 5px;
+  }
+  .runway__grid { display: none; }
+  .step { top: calc(100% + 39px); width: 44px; font-size: 1rem; }
+  .swatches { margin: 17px 60px 28px; gap: 5px; }
+  .swatch { min-width: 0; }
+  .swatch__paint { transform: skewX(-15deg); }
+  .swatch[aria-pressed="true"] .swatch__paint { outline-offset: 2px; }
+  .swatch:hover .swatch__paint { transform: skewX(-15deg); }
+  .swatch__name { font-size: .72rem; }
+}
+@media(max-width: 37rem) {
+  .garage__tools { margin-inline: 2px; }
+  .marque { width: 104%; margin-left: -2%; }
+  .marque svg { height: 25vw; }
+  .machine { margin: -4% -4% 0; }
+  .swatches { margin-inline: 54px; gap: 4px; }
+  .swatch__paint { height: 23px; border-radius: 2px; }
+  .lineup__panel { border-radius: 16px; }
+  .lineup__team {
+    padding: 19px 15px;
+    h2 { font-size: 1.12rem; }
+    p { font-size: .78rem; gap: 3px; }
+    .btn { padding-inline: 10px; font-size: .82rem; gap: 5px; min-height: 40px; }
+  }
+  .seat {
+    grid-template-columns: 1fr;
+    grid-template-rows: 126px 1fr;
+    align-items: start;
+    &:before { inset-block: 8%; }
+    .icon { top: 14px; right: 10px; width: 16px; }
+  }
+  .seat__portrait {
+    margin-top: 6px;
+    img { width: 76%; left: 16%; }
+  }
+  .seat__number { position: absolute; font-size: 1.8rem; top: 12px; left: 10px; }
+  .seat__info { text-align: center; gap: 5px; padding: 12px 5px 18px; border-top: 3px solid var(--team-ink); }
+  .seat__name { font-size: .94rem; }
+  .seat__name strong { display: block; font-size: 1.06rem; }
+  .seat__country { font-size: .8rem; }
+  .lineup .credit { text-align: center; text-wrap: balance; }
+}
+@media(max-width: 23rem) {
+  .swatches { margin-inline: 50px; }
+  .seat__number { font-size: 1.5rem; }
+  .seat .icon, .lineup__team .btn .icon { display: none; }
+}

@@ -1,6 +1,7 @@
 import { circuitMapCredits } from "./data/circuit-map-credits.js";
 import { countryCodes, nationalityCodes } from "./data/countries.js";
 import { photoCredits } from "./data/photo-credits.js";
+import { icon } from "./shell.js";
 
 const escapeHtml = (value) =>
   String(value).replace(
@@ -21,7 +22,7 @@ const flag = (country) => {
     : "";
 };
 
-const withFlag = (country) => `${flag(country)}${escapeHtml(country)}`;
+export const withFlag = (country) => `${flag(country)}${escapeHtml(country)}`;
 
 // 積分榜的國旗走英文國籍那張表，其餘和 flag() 行為一致。
 const nationFlag = (nationality) => {
@@ -41,14 +42,14 @@ export const photoSlug = (name) =>
     .replace(/[^a-z0-9]+/g, "-");
 
 // 起跑燈：五顆燈依序亮起再一起熄滅（_motion.scss 的 lamp）。
-// 熄燈那一刻，標題下的車隊色帶衝出去（.launch）。純裝飾，讀屏軟體跳過。
+// 起跑測試使用同樣的燈組，由 start-test.js 另行控制時序。
 export const startLights = () => `
   <div class="lights" aria-hidden="true">
     ${[0, 1, 2, 3, 4].map((i) => `<span class="lights__lamp" style="--i: ${i}"></span>`).join("")}
   </div>
 `;
 
-const photoCredit = (driver) => {
+export const photoCredit = (driver) => {
   const credit = photoCredits[photoSlug(driver.name)];
   return credit
     ? `<a href="${escapeHtml(credit.url)}" rel="noopener">${escapeHtml(credit.by)}</a>（${escapeHtml(credit.license)}）`
@@ -78,11 +79,8 @@ export const renderHero = (team) => {
   return `
   <div class="container hero__grid">
     <div class="hero__text">
-      ${startLights()}
       <h1 class="hero__title">${escapeHtml(team.name)}</h1>
-      <span class="launch" aria-hidden="true"></span>
       <p class="hero__lede">${escapeHtml(team.blurb)}</p>
-      <a class="btn btn--primary" href="drivers.html?team=${team.slug}">看兩位車手對照</a>
       <dl class="hero__stats">
         ${stat("車隊全名", team.fullName)}
         ${stat("基地", team.base)}
@@ -90,6 +88,7 @@ export const renderHero = (team) => {
         ${statHtml("首次參賽", figure(team.firstEntry))}
         ${statHtml("車隊冠軍", figure(team.titles))}
       </dl>
+      <a class="btn btn--primary" href="drivers.html?team=${team.slug}">比較同隊車手</a>
     </div>
     <figure class="hero__drivers">
       <div class="hero__pair">${team.drivers.map(heroDriver).join("")}</div>
@@ -112,10 +111,9 @@ export const dropBrokenPhotos = (root) => {
 };
 
 // 車隊總表：一列一隊，左邊那條是隊色（計時塔標隊伍的方式）。
-// index 寫成 --i，_motion.scss 用它算進場延遲，做出依序浮現的效果。
-export const renderTeamCard = (team, index = 0) => `
+export const renderTeamCard = (team) => `
   <li>
-    <button class="team-row" type="button" style="--i: ${index}" data-team="${team.slug}" data-slug="${team.slug}">
+    <button class="team-row" type="button" data-team="${team.slug}" data-slug="${team.slug}">
       <span class="team-row__stripe" aria-hidden="true"></span>
       <span class="team-row__name">${escapeHtml(team.name)}</span>
       <span class="team-row__cell"><span class="team-row__label">基地</span>${escapeHtml(team.base)}</span>
@@ -128,12 +126,11 @@ export const renderTeamCard = (team, index = 0) => `
 `;
 
 // 發車格：一格一位車手，車號放大當主角。格子在 CSS 裡左右交錯，像真的發車排位。
-export const renderDriverCard = (driver, index = 0) => `
+export const renderDriverCard = (driver) => `
   <button
     class="grid-slot"
     type="button"
     data-tilt
-    style="--i: ${index}"
     data-team="${driver.team.slug}"
     data-slug="${driver.team.slug}"
   >
@@ -156,7 +153,7 @@ const duelSide = (driver, team, side) => {
     <span class="duel__ghost" aria-hidden="true">${escapeHtml(driver.number)}</span>
     <img class="duel__photo" src="assets/img/drivers/${slug}.webp" alt="" width="600" height="800" decoding="async" />
     <div class="duel__body">
-      <h2 class="duel__name">${escapeHtml(driver.name)}</h2>
+      <h2 class="duel__name">${escapeHtml(driver.name).replace(" ", "<br>")}</h2>
       <p class="duel__team">${escapeHtml(team.name)}</p>
       <dl class="duel__stats">
         ${statHtml("車號", figure(driver.number))}
@@ -172,11 +169,12 @@ const duelSide = (driver, team, side) => {
 export const renderDuel = (team) => `
   <div class="container duel">
     ${duelSide(team.drivers[0], team, "left")}
+    <span class="duel__vs" aria-hidden="true">VS</span>
     ${duelSide(team.drivers[1], team, "right")}
   </div>
 `;
 
-const MONTH_DAY = new Intl.DateTimeFormat("zh-TW", { month: "numeric", day: "numeric" });
+const MONTH_DAY = new Intl.DateTimeFormat("zh-TW", { month: "numeric", day: "numeric", timeZone: "UTC" });
 const raceDay = (circuit, className = "") =>
   `<time${className ? ` class="${className}"` : ""} datetime="${escapeHtml(circuit.date)}">${MONTH_DAY.format(new Date(circuit.date))}</time>`;
 
@@ -188,12 +186,15 @@ const circuitMap = (circuit) => {
 
   return `
     <figure class="circuit-card__map">
-      <img
-        src="assets/img/circuits/${circuit.slug}.${credit.format}"
-        alt="${escapeHtml(circuit.name)} 賽道圖"
-        loading="lazy"
-        decoding="async"
-      />
+      <button type="button" data-map="${circuit.round}" aria-haspopup="dialog" aria-label="放大${escapeHtml(circuit.gp)}賽道圖">
+        <img
+          src="assets/img/circuits/${circuit.slug}.${credit.format}"
+          alt="${escapeHtml(circuit.name)} 賽道圖"
+          loading="lazy"
+          decoding="async"
+        />
+        ${icon("link")}
+      </button>
       <figcaption class="credit">
         圖 © <a href="${escapeHtml(credit.url)}" rel="noopener">${escapeHtml(credit.by)}</a>（${escapeHtml(credit.license)}）
       </figcaption>
@@ -224,21 +225,16 @@ export const renderStanding = (row, index = 0) => `
 `;
 
 // status 由 circuits.js 的 date 算出來，不另外存欄位。
-export const renderCircuitCard = (circuit, status, index = 0) => `
-  <article class="circuit-card" style="--i: ${index}" data-status="${status}">
+export const renderCircuitCard = (circuit, status) => `
+  <article class="circuit-card" data-status="${status}" data-sprint="${!!circuit.sprint}">
     <div class="circuit-card__head">
-      <span class="circuit-card__round">R${circuit.round}</span>
+      <span class="circuit-card__round">R${String(circuit.round).padStart(2, "0")}</span>
+      ${status === "next" ? '<span class="tag tag--next">下一站</span>' : ""}
+      ${circuit.sprint ? '<span class="tag">衝刺賽</span>' : ""}
       ${raceDay(circuit, "circuit-card__date")}
     </div>
     ${circuitMap(circuit)}
     <h3 class="circuit-card__name">${escapeHtml(circuit.gp)}</h3>
-    ${
-      status === "next" || circuit.sprint
-        ? `<p class="circuit-card__tags">${status === "next" ? '<span class="tag tag--next">下一站</span>' : ""}${
-            circuit.sprint ? '<span class="tag">衝刺賽</span>' : ""
-          }</p>`
-        : ""
-    }
     <p class="circuit-card__meta">${escapeHtml(circuit.name)}</p>
     <p class="circuit-card__blurb">${escapeHtml(circuit.blurb)}</p>
     <dl class="circuit-card__stats">
@@ -251,14 +247,13 @@ export const renderCircuitCard = (circuit, status, index = 0) => `
 
 // 賽曆頁上方的「下一站」：起跑燈、站名、距離比賽日還有幾天。
 // 資料只有日期沒有發車時間，所以只算天數，不做秒數倒數。
-export const renderNextRace = (circuit, days) => `
+export const renderRaceFeature = (circuit, days) => `
   <div class="next-race">
-    ${startLights()}
+    <p class="next-race__label">${days < 0 ? '<i class="chequer" aria-hidden="true"></i>收官站' : `${startLights()}下一站`}</p>
     <h2 class="next-race__gp">${escapeHtml(circuit.gp)}</h2>
-    <span class="launch" aria-hidden="true"></span>
-    <p class="next-race__where">${withFlag(circuit.country)}${escapeHtml(circuit.city)}，${escapeHtml(circuit.name)}</p>
+    <p class="next-race__where">${withFlag(circuit.country)} ${escapeHtml(circuit.city)}，${escapeHtml(circuit.name)}</p>
     <dl class="next-race__figures">
-      ${statHtml("距離比賽日", days > 0 ? `${figure(days)} 天` : figure("今天"))}
+      ${days < 0 ? statHtml("彎道", figure(circuit.corners)) : statHtml("距離比賽日", days > 0 ? `${figure(days)} 天` : figure("今天"))}
       ${statHtml("比賽日", raceDay(circuit, "figure"))}
       ${statHtml("賽道長度", `${figure(circuit.lengthKm)} km`)}
     </dl>
